@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HelpCircle, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Accordion } from "@/components/ui/accordion";
-import { Badge, Card, Section, SectionHeading } from "@/components/ui/primitives";
+import { Card, Section, SectionHeading } from "@/components/ui/primitives";
 import { buttonClass } from "@/components/ui/button";
 import { FAQS } from "@/lib/content";
 import { SITE } from "@/lib/constants";
+import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
@@ -34,21 +35,11 @@ export default function FaqsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <section className="border-b border-line bg-surface-muted">
-        <div className="container-page py-12 sm:py-16">
-          <Badge tone="brand">
-            <HelpCircle />
-            {FAQS.length} questions answered
-          </Badge>
-          <h1 className="mt-4 max-w-2xl text-3xl text-content sm:text-4xl">
-            Frequently asked questions
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-content-muted">
-            Straight answers on fees, documents, visas and how our placement process
-            actually runs. If something is missing, ask us directly.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        script="Good questions"
+        title="Frequently asked questions"
+        description="Straight answers on fees, documents, visas and how our placement process actually runs. If something is missing, ask us directly."
+      />
 
       {GROUPS.map((group, i) => {
         const items = FAQS.filter((f) => f.group === group);

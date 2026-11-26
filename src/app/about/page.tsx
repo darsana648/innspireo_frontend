@@ -18,6 +18,7 @@ import { Section, SectionHeading, Capsule } from "@/components/ui/primitives";
 import { buttonClass } from "@/components/ui/button";
 import { SITE, jobsUrl } from "@/lib/constants";
 import { COMPANY, TEAM, ABOUT_COPY, KEY_SERVICES } from "@/lib/content";
+import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
   title: "About Innspireo",
@@ -33,7 +34,12 @@ export default async function AboutPage() {
 
   return (
     <>
-      {/* About */}
+      <PageHero
+        script="Who we are"
+        title="Your partners in hospitality"
+        description={COMPANY.intro}
+      />
+
       <section className="bg-navy-panel">
         <div className="container-page py-14 sm:py-20">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">

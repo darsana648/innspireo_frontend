@@ -13,11 +13,12 @@ import {
   PartyPopper,
   Check,
 } from "lucide-react";
-import { Section, SectionHeading, Capsule } from "@/components/ui/primitives";
+import { Section, SectionHeading } from "@/components/ui/primitives";
 import { buttonClass } from "@/components/ui/button";
 import { SERVICES, COMPANY, PARTNERSHIP, WHY_CHOOSE } from "@/lib/content";
 import { SITE } from "@/lib/constants";
 import { Reveal } from "@/components/ui/reveal";
+import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
   title: "Hospitality Services — Recruitment, Training, Operations",
@@ -41,22 +42,11 @@ const ICONS: Record<string, React.ReactNode> = {
 export default function ServicesPage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-navy-panel">
-        <div className="container-page py-14 sm:py-20">
-          <div className="max-w-3xl">
-            <Capsule inverse className="w-fit">
-              Our services
-            </Capsule>
-            <h1 className="mt-7 font-display text-4xl font-bold leading-[1.05] text-white text-balance-tight sm:text-5xl lg:text-[3.25rem]">
-              {COMPANY.headline}
-            </h1>
-            <p className="mt-6 text-base leading-relaxed text-white/80 sm:text-lg">
-              {COMPANY.intro}
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        script="What we do"
+        title="Our services"
+        description={COMPANY.intro}
+      />
 
       {/* Services listing + explanation cards */}
       <Section>

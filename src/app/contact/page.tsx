@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, Phone, MapPin, Clock, MessageCircle, ArrowRight } from "lucide-react";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
-import { Card, Section, SectionHeading, Badge } from "@/components/ui/primitives";
+import { Card, Section, SectionHeading } from "@/components/ui/primitives";
 import { buttonClass } from "@/components/ui/button";
 import { SITE } from "@/lib/constants";
+import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -40,18 +41,11 @@ const CHANNELS = [
 export default function ContactPage() {
   return (
     <>
-      <section className="border-b border-line bg-surface-muted">
-        <div className="container-page py-12 sm:py-16">
-          <Badge tone="brand">Get in touch</Badge>
-          <h1 className="mt-4 max-w-2xl text-3xl text-content sm:text-4xl">
-            Talk to our recruitment desk
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-content-muted">
-            Whether you are looking for a role or looking to hire, you will reach the same
-            team in Kochi who manage placements end to end.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        script="Say hello"
+        title="Talk to our recruitment desk"
+        description="Whether you are looking for a role or looking to hire, you will reach the same team in Kochi who manage placements end to end."
+      />
 
       <Section>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_22rem]">
