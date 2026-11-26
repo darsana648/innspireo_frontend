@@ -3,15 +3,19 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+export type RevealVariant = "up" | "fade" | "left" | "right" | "scale" | "clip" | "rule";
+
 /**
- * Fades a block up as it scrolls into view.
+ * Reveals a block as it scrolls into view.
  *
- * Deliberately restrained: one short movement, once, never on the way out.
- * Anything livelier reads as a template rather than a company that places
- * people in five-star hotels.
+ * The brief asked for heavy animation, so there is a vocabulary here rather
+ * than one fade everywhere: `up` for ordinary blocks, `left`/`right` for the
+ * two halves of a split, `clip` for a curtain wipe over imagery, `rule` for a
+ * line that draws itself, `scale` for cards. The motion itself lives in
+ * globals.css keyed off `data-variant`, so nothing animates in JavaScript.
  *
  * SAFETY: the element starts hidden, so three separate things make sure it
- * cannot stay that way —
+ * cannot stay that way -
  *   1. no IntersectionObserver (very old browsers) reveals immediately;
  *   2. a timeout reveals everything after 1.2s whatever the observer did;
  *   3. a <noscript> rule in the root layout unhides all of them when
@@ -22,13 +26,18 @@ export function Reveal({
   children,
   className,
   delay = 0,
+  variant = "up",
+  id,
   as: Tag = "div",
 }: {
   children: React.ReactNode;
   className?: string;
-  /** Stagger, in milliseconds. Keep under ~240 or it feels sluggish. */
+  /** Stagger, in milliseconds. Keep under ~400 or it feels sluggish. */
   delay?: number;
-  as?: "div" | "section" | "li" | "article";
+  variant?: RevealVariant;
+  /** Anchor target, for pages that are deep-linked into. */
+  id?: string;
+  as?: "div" | "section" | "li" | "article" | "ul" | "ol";
 }) {
   const ref = React.useRef<HTMLElement>(null);
   const [shown, setShown] = React.useState(false);
@@ -65,10 +74,12 @@ export function Reveal({
 
   return (
     <Tag
-      // One ref type for four possible tags; the cast keeps the call sites
+      // One ref type for several possible tags; the cast keeps call sites
       // clean without widening the public prop type.
       ref={ref as React.Ref<never>}
+      id={id}
       data-reveal={shown ? "in" : "out"}
+      data-variant={variant}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
       className={cn("reveal", className)}
     >
