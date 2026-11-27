@@ -79,14 +79,23 @@ export function Hero() {
         <div className="mx-auto max-w-4xl">
           {/* The script accent. Decorative - "Innspireo" below says the same
               thing in plain type, so nothing is lost if it cannot be read. */}
+          {/* The script is the reference's, down to the colour: it sets this
+              line in Mrs Saint Delafield at 55px in #C49871. On the hero
+              wash that tan is 3.77:1, which clears the 3:1 large text needs
+              - and it is decorative regardless, because "Innspireo" below
+              says the same thing in plain type. */}
           <p
-            className="rise font-script text-[2.75rem] leading-none text-accent sm:text-[3.5rem]"
+            className="rise font-script text-[2.75rem] leading-none text-secondary sm:text-[3.5rem]"
             style={{ animationDelay: "0.1s" }}
           >
             Welcome to
           </p>
 
-          <h1 className="mt-5 font-display text-[2.25rem] font-normal uppercase leading-[1.1] tracking-[0.12em] text-white sm:text-[3.5rem] sm:tracking-[0.16em] lg:text-[4.5rem]">
+          {/* Cormorant, and BIG - the reference runs this at 100px. The
+              tracking drops from 0.12em to 0.04em with the change of face:
+              a serif this fine comes apart when it is tracked like the
+              geometric sans that used to be here. */}
+          <h1 className="mt-4 font-display text-[3.25rem] font-medium uppercase leading-[1.04] tracking-[0.04em] text-white sm:text-[5rem] sm:tracking-[0.05em] lg:text-[6.5rem]">
             <span className="line-mask">
               <span>Innspireo</span>
             </span>

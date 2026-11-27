@@ -41,6 +41,42 @@ const jost = localFont({
 });
 
 /**
+ * Cormorant, self-hosted, for LARGE display type only.
+ *
+ * This is the reference's own display face - it sets its headings in
+ * Cormorant at 100px, which is why it is here. It is deliberately NOT the
+ * UI face.
+ *
+ * A NOTE, BECAUSE THIS LOOKS LIKE A REVERSAL: Cormorant was tried and
+ * rejected on an earlier round of this project, along with Playfair and
+ * Fraunces. The recorded reason was specific - it sets small, and its thin
+ * strokes break up below roughly 20px, so it stopped working as UI. That
+ * objection is about small sizes and does not apply to a 100px headline,
+ * which is the only place it is used now. Everything under 20px is still
+ * Jost. If the client dislikes it here too, change `--font-display` back to
+ * `--font-jost` in globals.css; nothing else references it.
+ *
+ * Licensed under the SIL Open Font License 1.1 - see ./fonts/CORMORANT-LICENSE.txt.
+ */
+const cormorant = localFont({
+  src: [
+    {
+      path: "./fonts/cormorant-latin-wght-normal.woff2",
+      style: "normal",
+      weight: "300 700",
+    },
+    {
+      path: "./fonts/cormorant-latin-ext-wght-normal.woff2",
+      style: "normal",
+      weight: "300 700",
+    },
+  ],
+  variable: "--font-cormorant",
+  display: "swap",
+  fallback: ["ui-serif", "Georgia", "serif"],
+});
+
+/**
  * Mrs Saint Delafield, self-hosted, for the script accent.
  *
  * The reference uses a joined script for one decorative phrase per section
@@ -112,7 +148,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fbfaf7",
+  /* The page ground. Left on the old cream this paints a white bar above a
+     black site in mobile browser chrome, which is the most visible possible
+     place to leave the palette half-changed. */
+  themeColor: "#102b2a",
 };
 
 const organizationJsonLd = {
@@ -146,8 +185,15 @@ const organizationJsonLd = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // The font variables go on <html>, NOT <body>. `@theme` in globals.css
+  // emits --font-* at :root, i.e. on <html>; declared one level below that,
+  // the var() references resolve to nothing and every family silently falls
+  // back to a system face. That shipped unnoticed once already.
   return (
-    <html lang="en" className={`${jost.variable} ${delafield.variable}`}>
+    <html
+      lang="en"
+      className={`${jost.variable} ${cormorant.variable} ${delafield.variable}`}
+    >
       <head>
         {/* Scroll-reveal starts hidden and is released by JavaScript. With
             JavaScript off that never happens, so unhide everything. */}

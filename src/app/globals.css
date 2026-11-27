@@ -3,28 +3,45 @@
 /* ==========================================================================
    INNSPIREO DESIGN SYSTEM - "FIDALGO"
    --------------------------------------------------------------------------
-   Deep green, pale sage and cream, after the Fidalgo demo
-   (fidalgo.qodeinteractive.com). The two brand hexes were read out of that
-   theme's own stylesheet, not sampled from a screenshot.
+   A DARK site, after the Fidalgo demo (fidalgo.qodeinteractive.com). There
+   is no white page and no cream page: the reference has neither.
+
+   THE EARLIER VERSION OF THIS FILE HAD THE REFERENCE INSIDE OUT, and it is
+   worth saying how, because the mistake is easy to repeat. These values are
+   not estimated - they are the demo's own `viridian-green` skin, read
+   straight out of its stylesheet:
+
+     --qode-background-color:            #102B2A
+     --qode-additional-background-color: #042726
+     --qode-box-background-color:        #1F3634
+     --qode-paragraph-color:             #CED8D8
+     --qode-main-color:                  #B58C67
+     --qode-border-color:                #C9A581
+
+   So #CED8D8 is the reference's BODY TEXT and #1F3634 is its CARD. This file
+   previously used the first as a light band and the second as the dark band,
+   on a cream page the reference does not have. Everything below is the right
+   way round.
 
    THE PALETTE
-     Green    #1F3634  text, headings, solid buttons, the dark bands
-                       (12.84:1 on white, 12.30:1 on cream)
-     Sage     #CED8D8  the alternating band, and the button on dark bands
-                       (green on sage is 8.81:1)
-     Cream    #FBFAF7  the page
-     White    #FFFFFF  surfaces
+     Deep green  #102B2A  the page                  (luminance 0.0201)
+     Pit green   #042726  the alternating band      (0.0162)
+     Box green   #1F3634  cards and raised surfaces (0.0318)
+     Sage        #CED8D8  body text        10.30:1 on the page
+     Bronze      #B58C67  solid fills      4.93:1 - dark text on it
+     Tan         #C9A581  links and rules  6.55:1 on the page
 
-   There is no fourth hue on purpose. The reference carries its contrast with
-   photography and white space rather than an accent colour, so links are a
-   lighter green (#2F5C56, 7.22:1 on cream) and are underlined rather than
-   relying on hue alone to be distinguishable.
+   THE ACCENT FINALLY WORKS AS TEXT, which it never did before. Gold,
+   champagne, blush and caramel were each tried on a light page and each
+   failed - a mid-tone cannot carry type on cream. On a dark ground the same
+   kind of colour has room: the bronze is 4.93:1 and the tan 6.55:1. That is
+   a property of the ground, not of the hue, and it is the single biggest
+   thing the inversion buys.
 
-   WHY THE MUTED TONES LOOK TOO DARK
-   The sage band is light - 67% relative luminance - so text that is
-   comfortable on cream can fail on sage. Every muted tone below is solved
-   against BOTH grounds and the stricter requirement wins. That is what holds
-   --content-subtle at #4A5D5B rather than something airier.
+   EVERY TONE IS SOLVED AGAINST ALL FOUR GROUNDS - page, pit, box and raised
+   (#26403E, the lightest at 0.0443) - and the strictest wins. That is what
+   holds --content-subtle at #9BADAB: it is 4.75:1 on raised, and anything
+   airier fails there while still looking fine on the page.
 
    HOW THE TWO THEMES WORK
    Every colour a component uses resolves through a semantic custom property
@@ -42,108 +59,122 @@
    ========================================================================== */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --page: #fbfaf7;
-  --surface: #ffffff;
-  --surface-muted: #ced8d8;
-  --surface-raised: #ffffff;
+  --page: #102b2a; /* qode --qode-background-color            */
+  --surface: #1f3634; /* qode --qode-box-background-color        */
+  --surface-muted: #042726; /* qode --qode-additional-background-color */
+  --surface-raised: #26403e; /* the lightest ground - tones are solved here */
 
-  --content: #1f3634; /* 12.30:1 on cream, 12.84:1 on white */
-  --content-muted: #3f5351; /*  7.86:1 on cream, 5.63:1 on sage */
-  --content-subtle: #4a5d5b; /*  6.69:1 on cream, 4.79:1 on sage */
+  --content: #ced8d8; /* 10.30:1 page, 7.66:1 raised */
+  --content-muted: #a8b8b6; /*  7.28:1 page, 5.41:1 raised */
+  --content-subtle: #9badab; /*  6.39:1 page, 4.75:1 raised */
 
   /* --line is the decorative hairline. --line-strong bounds an interactive
      control, so it is solved for the 3:1 WCAG 1.4.11 asks of a component
-     edge: #9FB2B0 is 3.05:1 on cream. */
-  --line: #e2e6e2;
-  --line-strong: #9fb2b0; /* 3.05:1 on cream */
+     edge - on RAISED, the hardest of the four grounds, where it is 3.76:1.
+     The old #6A8884 only managed 2.90:1 there. */
+  --line: #27403e;
+  --line-strong: #7e9c98; /* 5.06:1 page, 3.76:1 raised */
 
-  --accent: #1f3634;
-  --accent-fg: #fbfaf7; /* 12.30:1 */
-  --accent-strong: #2f5c56;
-  --accent-soft: #eef2f1;
-  --accent-soft-2: #ced8d8;
-  --accent-dim: #3f5351;
+  --accent: #b58c67; /* bronze: a FILL. Dark type sits on it.  */
+  --accent-fg: #102b2a; /* 4.93:1 on the bronze                   */
+  --accent-strong: #c9a581;
+  --accent-soft: #1f3634;
+  --accent-soft-2: #26403e;
+  --accent-dim: #a8b8b6;
 
-  --secondary: #2f5c56; /* 7.22:1 on cream, 5.17:1 on sage */
-  --secondary-strong: #1f3634;
-  --secondary-soft: #e4ecea;
-  --secondary-fg: #fbfaf7;
+  --secondary: #c9a581; /* tan: TEXT. 6.55:1 page, 4.87:1 raised. */
+  --secondary-strong: #dcbc9a;
+  --secondary-soft: #1f3634;
+  --secondary-fg: #102b2a;
 
-  --accent-2: #1f3634;
-  --accent-2-fg: #fbfaf7;
-  --accent-2-soft: #eef2f1;
+  --accent-2: #b58c67;
+  --accent-2-fg: #102b2a;
+  --accent-2-soft: rgb(181 140 103 / 0.16);
 
   --panel: #1f3634;
-  --panel-fg: #fbfaf7;
+  --panel-fg: #ced8d8; /* 8.83:1 */
 
-  --ring: #2f5c56;
+  --ring: #c9a581;
 
-  --warn: #8a5a12;
-  --warn-soft: #fcf2e0;
-  --warn-line: #d9b45f;
-  --ok: #26685a;
-  --ok-soft: #e4f0ec;
-  --ok-line: #6fb6a4;
-  --danger: #a32a20;
-  --danger-soft: #fbeae8;
-  --danger-line: #dd9c95;
+  /* Status colours lifted for a dark ground - the old set was solved for
+     cream and is unreadable here (#8A5A12 on #102B2A is 2.4:1). */
+  --warn: #e3bb6a; /* 8.27:1 on the page */
+  --warn-soft: rgb(227 187 106 / 0.16);
+  --warn-line: rgb(227 187 106 / 0.45);
+  --ok: #86cfae;
+  --ok-soft: rgb(134 207 174 / 0.14);
+  --ok-line: rgb(134 207 174 / 0.42);
+  --danger: #f0a49b;
+  --danger-soft: rgb(240 164 155 / 0.14);
+  --danger-line: rgb(240 164 155 / 0.42);
 
-  --n-1: #f6f7f5;
-  --n-2: #eef2f1;
-  --n-3: #e2e6e2;
-  --n-4: #ced8d8;
-  --n-5: #9fb2b0;
-  --n-6: #74908c;
-  --n-7: #4a5d5b;
-  --n-8: #3f5351;
-  --n-9: #2f4644;
-  --n-10: #26403e;
-  --n-11: #1f3634;
+  /* USAGE-TUNED, NOT INVERTED. n-1 is the most background-like and n-11 the
+     strongest text, which is the order the dark scope already used. A
+     step-for-step inversion of the old light ramp breaks call sites, because
+     the same step was being used as both a background and a text colour. */
+  --n-1: #0a211f;
+  --n-2: #102b2a;
+  --n-3: #1f3634;
+  --n-4: #26403e;
+  --n-5: #7e9c98;
+  --n-6: #9badab;
+  --n-7: #a8b8b6;
+  --n-8: #bcc9c7;
+  --n-9: #ced8d8;
+  --n-10: #e3eae9;
+  --n-11: #f2f6f5;
 }
 
-/* --- Green: the dark band -------------------------------------------------
-   On green the loudest thing available is the sage, so the solid button
-   becomes sage with green on it (8.81:1) - which is how the reference does
-   it. `.bg-navy-panel` is kept as an alias because several pages already ask
-   for it by that name. */
+/* --- The pit: the alternating band ----------------------------------------
+   THIS SCOPE CHANGED MEANING. It used to be "the dark band on a light page".
+   The page is dark now, so a band that contrasts with it has to go DARKER,
+   not lighter - this is #042726, the reference's own
+   --qode-additional-background-color. Every `<Section tone="dark">` and
+   every `.theme-dark` wrapper in the app gets this without being touched.
+
+   Alternation is therefore 0.0201 -> 0.0162 -> 0.0201 down the page, which
+   is a quiet step, exactly as it is on the reference. The bands are told
+   apart by their rules, their cards and their photography, not by a jump in
+   brightness. `.bg-navy-panel` is kept as an alias because several pages
+   still ask for it by that name. */
 .theme-dark,
 .bg-navy-panel {
   color-scheme: dark;
 
-  --page: #1f3634;
-  --surface: #26403e;
-  --surface-muted: #182b29;
-  --surface-raised: #2f4a47;
+  --page: #042726;
+  --surface: #102b2a;
+  --surface-muted: #021b1a;
+  --surface-raised: #1f3634;
 
-  --content: #fbfaf7; /* 12.30:1 on green */
-  --content-muted: #b9c9c7;
-  --content-subtle: #93a8a5;
+  --content: #ced8d8; /* 10.91:1 on the pit, 8.83:1 on raised */
+  --content-muted: #a8b8b6; /*  7.70:1 / 6.23:1 */
+  --content-subtle: #9badab; /*  6.77:1 / 5.47:1 */
 
-  --line: #33504d;
-  --line-strong: #6a8884; /* 3.34:1 on green */
+  --line: #143331;
+  --line-strong: #7e9c98; /* 5.36:1 on the pit, 4.34:1 on raised */
 
-  --accent: #ced8d8;
-  --accent-fg: #1f3634; /* 8.81:1 */
-  --accent-strong: #e4ebeb;
-  --accent-soft: #2f4a47;
-  --accent-soft-2: #33504d;
-  --accent-dim: #b9c9c7;
+  --accent: #b58c67;
+  --accent-fg: #042726; /* 5.22:1 */
+  --accent-strong: #c9a581;
+  --accent-soft: #102b2a;
+  --accent-soft-2: #1f3634;
+  --accent-dim: #a8b8b6;
 
-  --secondary: #ced8d8;
-  --secondary-strong: #e4ebeb;
-  --secondary-soft: #2f4a47;
-  --secondary-fg: #1f3634;
+  --secondary: #c9a581; /* 6.94:1 on the pit */
+  --secondary-strong: #dcbc9a;
+  --secondary-soft: #102b2a;
+  --secondary-fg: #042726;
 
-  --accent-2: #ced8d8;
-  --accent-2-fg: #1f3634;
-  --accent-2-soft: rgb(206 216 216 / 0.18);
+  --accent-2: #b58c67;
+  --accent-2-fg: #042726;
+  --accent-2-soft: rgb(181 140 103 / 0.18);
 
-  --panel: #fbfaf7;
-  --panel-fg: #1f3634;
+  --panel: #1f3634;
+  --panel-fg: #ced8d8;
 
-  --ring: #ced8d8;
+  --ring: #c9a581;
 
   --warn: #e3bb6a;
   --warn-soft: rgb(227 187 106 / 0.16);
@@ -155,73 +186,85 @@
   --danger-soft: rgb(240 164 155 / 0.14);
   --danger-line: rgb(240 164 155 / 0.42);
 
-  --n-1: #243b39;
-  --n-2: #26403e;
-  --n-3: #2f4a47;
-  --n-4: #33504d;
-  --n-5: #6a8884;
-  --n-6: #93a8a5;
-  --n-7: #a7bab8;
-  --n-8: #b9c9c7;
-  --n-9: #d5e0de;
-  --n-10: #eef2f1;
-  --n-11: #fbfaf7;
+  --n-1: #021b1a;
+  --n-2: #042726;
+  --n-3: #102b2a;
+  --n-4: #1f3634;
+  --n-5: #7e9c98;
+  --n-6: #9badab;
+  --n-7: #a8b8b6;
+  --n-8: #bcc9c7;
+  --n-9: #ced8d8;
+  --n-10: #e3eae9;
+  --n-11: #f2f6f5;
 }
 
-/* --- Cream, re-applied: a light card inside a green band ----------------- */
+/* --- The lifted box: a raised panel inside either band --------------------
+   THIS SCOPE ALSO CHANGED MEANING, and the name is now a historical
+   accident. It used to drop a cream card into a green band. There is no
+   cream anywhere any more, so "light" here means one step UP in lightness
+   from the page, not an inversion - the reference's box green and above.
+
+   Its tones are a notch brighter than the page scope's because its grounds
+   are brighter: #9BADAB would be 4.10:1 on this scope's raised ground and
+   fail, so subtle is #B2C2C0 (5.21:1). Nothing in the app currently uses
+   this class; it is kept so a raised panel has somewhere correct to go. */
 .theme-light {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --page: #fbfaf7;
-  --surface: #ffffff;
-  --surface-muted: #ced8d8;
-  --surface-raised: #ffffff;
-  --content: #1f3634;
-  --content-muted: #3f5351;
-  --content-subtle: #4a5d5b;
-  --line: #e2e6e2;
-  --line-strong: #9fb2b0;
-  --accent: #1f3634;
-  --accent-fg: #fbfaf7;
-  --accent-strong: #2f5c56;
-  --accent-soft: #eef2f1;
-  --accent-soft-2: #ced8d8;
-  --accent-dim: #3f5351;
-  --secondary: #2f5c56;
-  --secondary-strong: #1f3634;
-  --secondary-soft: #e4ecea;
-  --secondary-fg: #fbfaf7;
-  --accent-2: #1f3634;
-  --accent-2-fg: #fbfaf7;
-  --accent-2-soft: #eef2f1;
-  --panel: #1f3634;
-  --panel-fg: #fbfaf7;
-  --ring: #2f5c56;
-  --warn: #8a5a12;
-  --warn-soft: #fcf2e0;
-  --warn-line: #d9b45f;
-  --ok: #26685a;
-  --ok-soft: #e4f0ec;
-  --ok-line: #6fb6a4;
-  --danger: #a32a20;
-  --danger-soft: #fbeae8;
-  --danger-line: #dd9c95;
-  --n-1: #f6f7f5;
-  --n-2: #eef2f1;
-  --n-3: #e2e6e2;
-  --n-4: #ced8d8;
-  --n-5: #9fb2b0;
-  --n-6: #74908c;
-  --n-7: #4a5d5b;
-  --n-8: #3f5351;
-  --n-9: #2f4644;
-  --n-10: #26403e;
-  --n-11: #1f3634;
+  --page: #1f3634;
+  --surface: #26403e;
+  --surface-muted: #1a2f2d;
+  --surface-raised: #2d4a47;
+  --content: #ced8d8; /* 6.62:1 on this scope's raised ground */
+  --content-muted: #bcc9c7; /* 5.65:1 */
+  --content-subtle: #b2c2c0; /* 5.21:1 */
+  --line: #33504d;
+  --line-strong: #8ca9a5; /* 3.82:1 on raised */
+  --accent: #b58c67;
+  --accent-fg: #102b2a;
+  --accent-strong: #c9a581;
+  --accent-soft: #2d4a47;
+  --accent-soft-2: #33504d;
+  --accent-dim: #bcc9c7;
+  --secondary: #dcbc9a; /* 5.36:1 - lifted, because the tan is only
+                                   4.3:1 against this scope's raised */
+  --secondary-strong: #e8d0b5;
+  --secondary-soft: #2d4a47;
+  --secondary-fg: #102b2a;
+  --accent-2: #b58c67;
+  --accent-2-fg: #102b2a;
+  --accent-2-soft: rgb(181 140 103 / 0.18);
+  --panel: #b58c67;
+  --panel-fg: #102b2a;
+  --ring: #dcbc9a;
+  --warn: #e3bb6a;
+  --warn-soft: rgb(227 187 106 / 0.16);
+  --warn-line: rgb(227 187 106 / 0.45);
+  --ok: #86cfae;
+  --ok-soft: rgb(134 207 174 / 0.14);
+  --ok-line: rgb(134 207 174 / 0.42);
+  --danger: #f0a49b;
+  --danger-soft: rgb(240 164 155 / 0.14);
+  --danger-line: rgb(240 164 155 / 0.42);
+  --n-1: #1a2f2d;
+  --n-2: #1f3634;
+  --n-3: #26403e;
+  --n-4: #2d4a47;
+  --n-5: #8ca9a5;
+  --n-6: #b2c2c0;
+  --n-7: #bcc9c7;
+  --n-8: #c6d2d0;
+  --n-9: #ced8d8;
+  --n-10: #e3eae9;
+  --n-11: #f2f6f5;
 
-  --elev-1: 0 1px 2px 0 rgb(31 54 52 / 0.06);
-  --elev-2: 0 1px 2px 0 rgb(31 54 52 / 0.06), 0 8px 20px -8px rgb(31 54 52 / 0.14);
-  --elev-3: 0 2px 4px -1px rgb(31 54 52 / 0.08), 0 18px 36px -12px rgb(31 54 52 / 0.2);
-  --elev-4: 0 24px 56px -28px rgb(31 54 52 / 0.38);
+  /* Shadows on a dark ground have to be BLACK, not tinted green - a green
+     shadow over green reads as a glow, not a lift. */
+  --elev-1: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --elev-2: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 8px 20px -8px rgb(0 0 0 / 0.45);
+  --elev-3: 0 2px 4px -1px rgb(0 0 0 / 0.35), 0 18px 36px -12px rgb(0 0 0 / 0.5);
+  --elev-4: 0 24px 56px -28px rgb(0 0 0 / 0.7);
 }
 
 @theme {
@@ -237,8 +280,10 @@
      The script is decorative. One weight, display sizes only, never body
      copy - a joined script is hard work for anyone reading in a second
      language, which much of this audience is. */
-  --font-display: var(--font-jost), ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", sans-serif;
+  /* Cormorant, which is the reference's own display face (it sets headings
+     at 100px). UI type under 20px stays on Jost via --font-sans - see the
+     note in layout.tsx for why that split is not optional. */
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
   --font-sans: var(--font-jost), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
   --font-script: var(--font-delafield), "Segoe Script", cursive;
@@ -358,24 +403,31 @@
     color: var(--content);
   }
 
-  /* Tracked-out capitals at a light weight, which is the reference's single
-     strongest typographic move. Capitalisation is applied at the call site
-     rather than here, so a sentence-case heading is still possible where one
-     reads better. */
+  /* Capitals, now set in Cormorant. Capitalisation is applied at the call
+     site rather than here, so a sentence-case heading is still possible.
+
+     THE TRACKING CAME IN WHEN THE FACE CHANGED, and it had to. Jost is a
+     geometric sans and wanted positive tracking in capitals - 0.06em on h2,
+     0.1em on h1. Cormorant is the opposite: it has fine strokes and
+     generous sidebearings already, and tracking it out that far pulls the
+     capitals into unrelated marks. It also sets small for its point size,
+     so the weight goes up rather than down to hold the stroke. This is the
+     documented failure mode for this face; do not restore the old numbers
+     along with the old font name. */
   h1,
   h2 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    line-height: 1.24;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
     text-wrap: balance;
     color: var(--content);
   }
 
   h1 {
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    line-height: 1.14;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.08;
   }
 
   /* h3 and below are UI rather than display - card titles, footer column
@@ -457,11 +509,16 @@
    dark band swaps to a hairline of light instead.
    ========================================================================== */
 
+/* The page scope now uses the DARK idiom, because the page is dark. A soft
+   green-tinted drop shadow - which is what used to be here - is simply
+   invisible on #102B2A; worse, a tinted shadow over its own hue reads as a
+   glow rather than a lift. A hairline of light along the top edge plus a
+   genuinely black shadow underneath is what separates a card from the page. */
 :root {
-  --elev-1: 0 1px 2px 0 rgb(31 54 52 / 0.06);
-  --elev-2: 0 1px 2px 0 rgb(31 54 52 / 0.06), 0 8px 20px -8px rgb(31 54 52 / 0.14);
-  --elev-3: 0 2px 4px -1px rgb(31 54 52 / 0.08), 0 18px 36px -12px rgb(31 54 52 / 0.2);
-  --elev-4: 0 24px 56px -28px rgb(31 54 52 / 0.38);
+  --elev-1: 0 1px 0 0 rgb(255 255 255 / 0.06) inset;
+  --elev-2: 0 1px 0 0 rgb(255 255 255 / 0.07) inset, 0 10px 28px -12px rgb(0 0 0 / 0.55);
+  --elev-3: 0 1px 0 0 rgb(255 255 255 / 0.09) inset, 0 24px 56px -20px rgb(0 0 0 / 0.7);
+  --elev-4: 0 28px 64px -28px rgb(0 0 0 / 0.8);
 }
 
 .theme-dark,

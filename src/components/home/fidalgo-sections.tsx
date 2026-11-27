@@ -256,14 +256,19 @@ export function GoalsAndHistory() {
           than a flat fill. This frame arrives already tinted to #1F3634, so
           it sits in the palette with no colour correction.
 
-          WHY THE WASH IS 85% AND NOT LESS. The lightest tone printed here is
-          --content-muted (#b9c9c7, luminance 0.5622), which needs 4.5:1, so
-          the ground may not exceed luminance 0.086. #1F3634 at 85% over a
-          pure-white pixel composites to rgb(65,84,82) = 0.0807, which clears
-          it at 4.68:1 - and clears it for ANY image, since the bound ignores
-          the photograph entirely. At 80% the same sum gives 3.99:1 and fails.
-          The texture survives the wash because it is already dark: its own
-          range still reads as grain against the green. */}
+          WHY THE WASH IS #042726 AT 88%. It was #1F3634 at 85%, solved when
+          --content-muted was #b9c9c7. The palette inversion made the muted
+          tone DARKER (#a8b8b6), and the old wash dropped to 3.90:1 against
+          it - a fail that no amount of looking would have caught, because
+          the band still reads fine to the eye.
+
+          Re-solved against the strictest tone actually printed here, which
+          is --secondary (#c9a581, luminance 0.4091) in the stat labels at
+          12px: the ground may not exceed luminance 0.0548. Washing with the
+          reference's own band colour #042726 at 88% composites a pure-white
+          pixel to rgb(34,65,64) = 0.0449, giving 4.84:1 on the tan, 5.37:1
+          on muted and 7.61:1 on the body tone. As always the bound ignores
+          the photograph, so any frame may be dropped in here. */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <Image
           src="/images/fidalgo/h1-testtimonials-bc-img.jpg"
@@ -272,7 +277,7 @@ export function GoalsAndHistory() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[#1f3634]/85" />
+        <div className="absolute inset-0 bg-[#042726]/88" />
         <div className="float-slow absolute -right-40 -top-32 size-[34rem] rounded-full bg-accent/5 blur-3xl" />
       </div>
 
@@ -393,8 +398,13 @@ export function WorkWithUs() {
     },
   ];
 
+  // bg-page, NOT bg-surface-muted. The doors are washed with #042726 and
+  // surface-muted IS #042726, so on the old ground the panels and the band
+  // were the same colour and the two doors stopped reading as two doors. On
+  // the page green they are a clear step darker. It also keeps the band that
+  // follows (Connect, which is the pit) distinct from this one.
   return (
-    <section className="bg-surface-muted py-20 sm:py-28">
+    <section className="bg-page py-20 sm:py-28">
       <div className="container-page">
         <div className="grid grid-cols-1 gap-px overflow-hidden border border-line-strong/40 bg-line-strong/40 lg:grid-cols-2">
           {doors.map((door, i) => (
@@ -406,10 +416,11 @@ export function WorkWithUs() {
             >
               {/* The reference backs these two blocks with its botanical
                   stills - the hibiscus and the feather - which ship already
-                  tinted to #1F3634. Same 85% wash and same reasoning as the
-                  numbers band: the lightest type here is --content-muted, so
-                  the ground may not exceed luminance 0.086, and 85% holds
-                  that for any image. */}
+                  tinted to the palette green. Same #042726/88 wash and same
+                  reasoning as the numbers band above.
+
+                  The section around them was moved to bg-page for this to
+                  work at all - see the note on the section tag above. */}
               <div aria-hidden className="absolute inset-0 -z-10">
                 <Image
                   src={door.image}
@@ -418,7 +429,7 @@ export function WorkWithUs() {
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-[#1f3634]/85" />
+                <div className="absolute inset-0 bg-[#042726]/88" />
               </div>
 
               <div className="flex h-full flex-col p-10 sm:p-14">

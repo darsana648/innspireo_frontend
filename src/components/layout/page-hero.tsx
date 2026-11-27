@@ -60,11 +60,14 @@ export function PageHero({
 
       <div className="container-page flex min-h-[22rem] items-center justify-center py-16 text-center sm:min-h-[26rem] sm:py-20">
         <div className="mx-auto max-w-3xl">
-          <p className="rise font-script text-[2rem] leading-none text-accent sm:text-[2.5rem]">
+          <p className="rise font-script text-[2rem] leading-none text-secondary sm:text-[2.5rem]">
             {script}
           </p>
 
-          <h1 className="mt-4 font-display text-[1.75rem] font-normal uppercase leading-[1.2] tracking-[0.12em] text-white sm:text-[2.5rem] sm:tracking-[0.14em]">
+          {/* Tracking drops with the change to Cormorant, for the reason
+              given on the home hero. Scale rises: a fine serif needs more
+              size than a geometric sans to hold the same presence. */}
+          <h1 className="mt-4 font-display text-[2.125rem] font-medium uppercase leading-[1.12] tracking-[0.04em] text-white sm:text-[3.25rem] sm:tracking-[0.05em]">
             <span className="line-mask">
               <span>{title}</span>
             </span>
