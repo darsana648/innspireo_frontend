@@ -64,9 +64,18 @@ export function IntroStatement() {
             right the first time &mdash; and every hospitality professional
             who deserves an honest route abroad.
           </p>
-          <span
+          {/* The reference closes this block with a line-art sunburst rather
+              than a rule. It is the theme's own ornament, drawn in sage, so
+              it sits in the palette without being given a colour here.
+              Decorative: it says nothing the copy above has not said. */}
+          <Image
+            src="/images/fidalgo/h1-icon-img.png"
+            alt=""
             aria-hidden
-            className="draw-line mx-auto mt-10 block h-px w-14 bg-accent"
+            width={248}
+            height={88}
+            className="rise mx-auto mt-10 h-auto w-[9.5rem] opacity-80"
+            style={{ animationDelay: "0.3s" }}
           />
         </Reveal>
       </div>
@@ -83,17 +92,37 @@ export function WhatWeDo() {
     <section className="bg-surface-muted py-20 sm:py-28">
       <div className="container-page">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          {/* Decorative beside the copy, so alt="". */}
+          {/* The reference pairs a tall frame with a smaller one overlapping
+              its foot, rather than using a single rectangle. Both decorative,
+              so alt="".
+
+              THE OVERLAP IS DESKTOP-ONLY. Below lg the small frame would
+              cover a third of an already-narrow image, so it is hidden
+              rather than scaled down - at phone width one good photograph
+              beats two cramped ones. */}
           <Reveal variant="left" className="min-w-0">
-            <div className="img-zoom relative aspect-[4/5] w-full overflow-hidden">
-              <Image
-                src="/images/hero-hospitality.jpg"
-                alt=""
-                aria-hidden
-                fill
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                className="drift-y object-cover object-center"
-              />
+            <div className="relative">
+              <div className="img-zoom relative aspect-[3/4] w-full overflow-hidden lg:w-[86%]">
+                <Image
+                  src="/images/fidalgo/h1-img4.jpg"
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="drift-y object-cover object-center"
+                />
+              </div>
+
+              <div className="img-zoom absolute -bottom-10 right-0 hidden aspect-[3/4] w-[46%] overflow-hidden border-8 border-surface-muted lg:block">
+                <Image
+                  src="/images/fidalgo/h1-img1.jpg"
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="22vw"
+                  className="object-cover object-center"
+                />
+              </div>
             </div>
           </Reveal>
 
@@ -139,6 +168,78 @@ export function WhatWeDo() {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Gallery - the staggered photographic strip                                  */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Five frames, alternating tall and short, with the short ones dropped down
+ * the page. That stagger is the whole trick: five equal rectangles read as a
+ * contact sheet, and the offset is what makes it read as a designed band.
+ *
+ * This section did not exist before. It is the one part of the reference
+ * that could not be rebuilt in type and rule-work, so it was left out
+ * entirely while the project had a single photograph.
+ *
+ * NOTE ON THE COPY: these are a theme demo's interiors, not Innspireo's own
+ * premises, so the wording says "the places we recruit for" rather than
+ * claiming them as the client's. Keep it that way until real photography
+ * replaces them.
+ */
+const GALLERY = [
+  { src: "/images/fidalgo/h1-gallery-img1.png", tall: true },
+  { src: "/images/fidalgo/h1-gallery-img2.jpg", tall: false },
+  { src: "/images/fidalgo/h1-gallery-img3.png", tall: true },
+  { src: "/images/fidalgo/h1-gallery-img4.jpg", tall: false },
+  { src: "/images/fidalgo/h1-gallery-img5.png", tall: true },
+] as const;
+
+export function Gallery() {
+  return (
+    <section className="overflow-hidden bg-page py-20 sm:py-28">
+      <div className="container-page">
+        <SectionIntro
+          script="A look inside"
+          title="The rooms our people run"
+          description="Kitchens, dining rooms, bars and front desks — the places we recruit for, train in and help open, here and across the Gulf."
+        />
+
+        <ul className="mt-16 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-5">
+          {GALLERY.map((item, i) => (
+            <Reveal
+              as="li"
+              key={item.src}
+              variant="up"
+              delay={i * 90}
+              className={cn(
+                /* The fifth frame has no partner on a two-column phone
+                   layout, so it spans the row and takes a landscape crop
+                   rather than dangling at half width. */
+                i === GALLERY.length - 1
+                  ? "col-span-2 aspect-[16/9] lg:col-span-1 lg:aspect-[6/7]"
+                  : item.tall
+                    ? "aspect-[6/7]"
+                    : "aspect-[6/5] lg:mt-12",
+              )}
+            >
+              <div className="img-zoom relative size-full overflow-hidden">
+                <Image
+                  src={item.src}
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="(min-width: 1024px) 19vw, 50vw"
+                  className="object-cover object-center"
+                />
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /* Goals and history - the green band with the numbers                         */
 /* -------------------------------------------------------------------------- */
 
@@ -151,7 +252,27 @@ export function GoalsAndHistory() {
 
   return (
     <section className="theme-dark relative isolate overflow-hidden bg-page py-20 sm:py-28">
+      {/* The reference runs its numbers over a dark botanical texture rather
+          than a flat fill. This frame arrives already tinted to #1F3634, so
+          it sits in the palette with no colour correction.
+
+          WHY THE WASH IS 85% AND NOT LESS. The lightest tone printed here is
+          --content-muted (#b9c9c7, luminance 0.5622), which needs 4.5:1, so
+          the ground may not exceed luminance 0.086. #1F3634 at 85% over a
+          pure-white pixel composites to rgb(65,84,82) = 0.0807, which clears
+          it at 4.68:1 - and clears it for ANY image, since the bound ignores
+          the photograph entirely. At 80% the same sum gives 3.99:1 and fails.
+          The texture survives the wash because it is already dark: its own
+          range still reads as grain against the green. */}
       <div aria-hidden className="absolute inset-0 -z-10">
+        <Image
+          src="/images/fidalgo/h1-testtimonials-bc-img.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[#1f3634]/85" />
         <div className="float-slow absolute -right-40 -top-32 size-[34rem] rounded-full bg-accent/5 blur-3xl" />
       </div>
 
@@ -173,8 +294,12 @@ export function GoalsAndHistory() {
               <dt className="sr-only">{stat.label}</dt>
               <dd>
                 <span className="flex items-baseline justify-center gap-2">
+                  {/* --content-muted, NOT --content-subtle. This band now
+                      has a photograph behind it, and subtle (#93a8a5) only
+                      reaches 4.28:1 against the washed ground - short of the
+                      4.5:1 that 14px text needs. Muted is 6.25:1 there. */}
                   {stat.prefix ? (
-                    <span className="text-sm text-content-subtle">{stat.prefix}</span>
+                    <span className="text-sm text-content-muted">{stat.prefix}</span>
                   ) : null}
                   <CountUp
                     value={stat.value}
@@ -256,6 +381,7 @@ export function WorkWithUs() {
       body: "Tell us the role and the package. Every candidate is interviewed and trade-tested before they reach your interview, and our fee is paid by you on placement — never by them.",
       href: "/hire-with-us",
       action: "Send a hiring brief",
+      image: "/images/fidalgo/link-bg-vertical.jpg",
     },
     {
       script: "Looking?",
@@ -263,6 +389,7 @@ export function WorkWithUs() {
       body: "Kitchens, dining rooms, front desks and housekeeping, across the Gulf and Europe. We check every vacancy before we list it, and you never pay us a fee.",
       href: jobsUrl("/jobs"),
       action: "Browse open jobs",
+      image: "/images/fidalgo/quote-bg-vertical.jpg",
     },
   ];
 
@@ -275,8 +402,25 @@ export function WorkWithUs() {
               key={door.title}
               variant={i === 0 ? "left" : "right"}
               delay={i * 110}
-              className="bg-page"
+              className="theme-dark relative isolate overflow-hidden bg-page"
             >
+              {/* The reference backs these two blocks with its botanical
+                  stills - the hibiscus and the feather - which ship already
+                  tinted to #1F3634. Same 85% wash and same reasoning as the
+                  numbers band: the lightest type here is --content-muted, so
+                  the ground may not exceed luminance 0.086, and 85% holds
+                  that for any image. */}
+              <div aria-hidden className="absolute inset-0 -z-10">
+                <Image
+                  src={door.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-[#1f3634]/85" />
+              </div>
+
               <div className="flex h-full flex-col p-10 sm:p-14">
                 <p className="font-script text-[2rem] leading-none text-secondary sm:text-[2.5rem]">
                   {door.script}
@@ -288,9 +432,14 @@ export function WorkWithUs() {
                 <p className="mt-6 flex-1 text-base leading-relaxed text-content-muted">
                   {door.body}
                 </p>
+                {/* `white`, not `outline`. An outline button's edge here is
+                    --line-strong (#6a8884), which is 3.34:1 on flat green
+                    but only 2.24:1 once a washed photograph is behind it -
+                    under the 3:1 WCAG 1.4.11 asks of a control boundary. A
+                    solid fill is 8.03:1 against the same ground. */}
                 <Link
                   href={door.href}
-                  className={buttonClass("outline", "lg", "mt-9 self-start")}
+                  className={buttonClass("white", "lg", "mt-9 self-start")}
                 >
                   {door.action}
                   <ArrowRight />

@@ -39,6 +39,7 @@ export default function FaqsPage() {
         script="Good questions"
         title="Frequently asked questions"
         description="Straight answers on fees, documents, visas and how our placement process actually runs. If something is missing, ask us directly."
+        image="/images/fidalgo/h1-slider-img2.jpg"
       />
 
       {GROUPS.map((group, i) => {

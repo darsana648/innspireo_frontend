@@ -45,6 +45,7 @@ export default function ContactPage() {
         script="Say hello"
         title="Talk to our recruitment desk"
         description="Whether you are looking for a role or looking to hire, you will reach the same team in Kochi who manage placements end to end."
+        image="/images/fidalgo/h1-slider-img3.jpg"
       />
 
       <Section>

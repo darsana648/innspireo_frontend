@@ -10,37 +10,66 @@ import { jobsUrl } from "@/lib/constants";
  * That reference opens every page the same way: a full-bleed photograph, and
  * centred on it a script line, the name in large tracked-out capitals, a
  * short rule and one line of tagline. No panel, no form, nothing behind the
- * navigation.
+ * navigation. Its home hero is a three-slide crossfade, which this now is
+ * too - see `.slide-fade` in globals.css for why it is CSS and not a slider
+ * library. The page stays a server component.
  *
- * THE WASH IS TWO LAYERS, NOT ONE. A flat #1F3634 over this photograph casts
- * the whole frame sickly - it is a warm, wood-lit room and a saturated green
- * at high opacity turns the timber grey-green. A near-black green does the
- * darkening and a thin green tint sits over it, which keeps the room's own
- * colour while still tying it to the band. The reference never has to make
- * this compromise because its photography is shot cool to begin with; ours
- * is not, which is one more reason real images matter here.
+ * THE WASH IS TWO LAYERS, NOT ONE. A flat #1F3634 over a warm, wood-lit
+ * room at high opacity turns the timber grey-green. A near-black green does
+ * the darkening and a thin green tint sits over it, which keeps each room's
+ * own colour while still tying the band to the palette.
  *
- * HEIGHT: the section is pulled up under the sticky header and pushes its
- * content back down with matching padding, so the box is `header + content`.
- * For the photograph to end at the fold the content must therefore be a
- * viewport MINUS that header. `svh` not `vh`, because on mobile `vh` is the
- * large viewport and a 100vh hero hides the next section's first line.
+ * WHY THESE OPACITIES ARE SAFE FOR ANY PHOTOGRAPH - this replaces the
+ * "re-measure whenever the image changes" note that used to sit here, and it
+ * is a stronger guarantee than a measurement of one file:
  *
- * IMPORTANT: the opacities below were solved against this exact photograph.
- * If /images/hero-hospitality.jpg is swapped, re-measure - do not assume.
+ *   #0d1716 at 72% over the lightest possible pixel (pure white) gives
+ *   rgb(81,88,87); #1f3634 at 28% over that gives rgb(67,78,77), relative
+ *   luminance 0.0718. The gradient is `via-transparent`, so it only ever
+ *   darkens further and cannot raise that figure.
+ *
+ *   Against that ceiling: white is 8.62:1, white/95 is 8.0:1 and --accent
+ *   (#ced8d8 on this theme) is 5.93:1. All pass AA, and they pass it for
+ *   EVERY image, because the bound does not depend on the image at all.
+ *
+ * So the three slides below can be swapped freely. What must not change
+ * without redoing that arithmetic is the opacity of the two wash layers.
  */
+
+/** 1920px-wide frames from the reference's own slider. All three are washed
+ *  to the same ceiling, so no single file carries the contrast. */
+const SLIDES = [
+  "/images/fidalgo/fs-menu-img.jpg",
+  "/images/fidalgo/h1-slider-img2.jpg",
+  "/images/fidalgo/h1-slider-img3.jpg",
+] as const;
+
 export function Hero() {
   return (
     <section className="theme-dark relative isolate -mt-[4.75rem] overflow-hidden pt-[4.75rem] sm:-mt-20 sm:pt-20">
       <div aria-hidden className="absolute inset-0 -z-10 bg-page">
-        <Image
-          src="/images/hero-hospitality.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="ken-burns object-cover object-center"
-        />
+        {SLIDES.map((src, i) => (
+          <Image
+            key={src}
+            src={src}
+            alt=""
+            fill
+            /* Only the first slide is a loading priority - it is the LCP
+               candidate. Preloading all three would make the browser fight
+               itself for bandwidth on first paint for two images nobody
+               sees for eight seconds. */
+            priority={i === 0}
+            loading={i === 0 ? undefined : "lazy"}
+            sizes="100vw"
+            className={
+              i === 0
+                ? "ken-burns object-cover object-center"
+                : "slide-fade object-cover object-center"
+            }
+            style={i === 0 ? undefined : { animationDelay: `${i * 8}s` }}
+          />
+        ))}
+
         <div className="absolute inset-0 bg-[#0d1716]/72" />
         <div className="absolute inset-0 bg-[#1f3634]/28" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0d1716]/55 via-transparent to-[#182b29]/92" />

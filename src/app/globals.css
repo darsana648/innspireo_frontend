@@ -737,6 +737,44 @@
   animation: drift-y 22s var(--ease-in-out-soft) infinite;
 }
 
+/* --- The hero slider -----------------------------------------------------
+   The reference opens on a three-slide crossfade. This does it in CSS alone,
+   so the home page stays a server component: no slider library, no client
+   boundary, no hydration, and nothing to go wrong if JS never arrives.
+
+   THE FIRST SLIDE IS NOT ANIMATED. It sits underneath at opacity 1 for the
+   whole loop and slides two and three fade in and out ON TOP of it, stacked
+   in source order. That is what removes the flash of empty background that
+   a naive three-way crossfade gives you at the wrap: when 2 and 3 are both
+   transparent, slide 1 is simply still there. Equal-thirds opacity curves on
+   all three layers cannot do this - at the loop boundary they are all fading
+   at once and the band dips to the base colour.
+
+   The two animated layers hold at 0 either side of their window so their
+   visible periods never overlap; the only overlap is a fade, which is the
+   crossfade itself. Change the delay and you must change it by a third of
+   the duration or the slides bunch up. */
+@keyframes slide-fade {
+  0%,
+  27% {
+    opacity: 0;
+  }
+  33%,
+  60% {
+    opacity: 1;
+  }
+  67%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.slide-fade {
+  opacity: 0;
+  animation: slide-fade 24s var(--ease-in-out-soft) infinite;
+  will-change: opacity;
+}
+
 @keyframes shimmer {
   100% {
     transform: translateX(100%);
@@ -854,6 +892,16 @@
   .line-mask > span {
     animation: none !important;
     opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* The slider stops on its FIRST slide, which means the layers above it
+     must go to opacity 0 - not the 1 the rule above would give them, which
+     would leave all three stacked and show only the last. This is why
+     .slide-fade is not in the selector list above. */
+  .slide-fade {
+    animation: none !important;
+    opacity: 0 !important;
     transform: none !important;
   }
 

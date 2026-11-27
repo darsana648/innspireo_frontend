@@ -38,6 +38,7 @@ export default async function AboutPage() {
         script="Who we are"
         title="Your partners in hospitality"
         description={COMPANY.intro}
+        image="/images/fidalgo/h1-img2.jpg"
       />
 
       <section className="bg-navy-panel">

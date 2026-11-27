@@ -3,6 +3,7 @@ import { Hero } from "@/components/home/hero";
 import {
   IntroStatement,
   WhatWeDo,
+  Gallery,
   GoalsAndHistory,
   WhyInnspireo,
   WorkWithUs,
@@ -19,25 +20,28 @@ export const metadata: Metadata = {
 /**
  * The home page, on the Fidalgo pattern (fidalgo.qodeinteractive.com).
  *
- *   1  hero              full-bleed photograph, script + tracked capitals
+ *   1  hero              three-slide crossfade, script + tracked capitals
  *   2  intro statement   the script pull-quote that theme opens with
- *   3  what we do        image beside the service list
- *   4  goals & history   the green band carrying the numbers
- *   5  why us            a six-cell hairline grid
- *   6  work with us      the two doors - hiring, or looking
- *   7  connect with us   the contact band
+ *   3  what we do        the offset image pair beside the service list
+ *   4  gallery           the staggered photographic strip
+ *   5  goals & history   the numbers, over the dark botanical texture
+ *   6  why us            a six-cell hairline grid
+ *   7  work with us      the two doors - hiring, or looking
+ *   8  connect with us   the contact band
  *
  * Structure follows the reference; the markup and styles are ours - none of
  * its CSS or HTML was copied.
  *
- * WHERE IT NECESSARILY DIFFERS: that theme is carried almost entirely by
- * photography - a hero slider, a gallery, event cards and a feed strip. This
- * project has one usable photograph, so those sections are rebuilt on type,
- * rule-work and the alternating cream/sage/green bands instead. Real images
- * are the single biggest thing still missing.
+ * ON THE PHOTOGRAPHY: the frames are the reference demo's own, which is what
+ * the client asked for. They are a licensed theme's stock imagery, so they
+ * are right for review and wrong for launch - see the note in
+ * public/images/fidalgo/README.md. Band 6 is deliberately left as type and
+ * rule-work: a page of nothing but photographs has no rhythm, and the
+ * reference breaks its own image bands the same way.
  *
  * The page is fully static: it touches no API, so there is no degraded state
- * and no revalidate window.
+ * and no revalidate window. The slider is CSS, so there is no client
+ * boundary either.
  */
 export default function HomePage() {
   return (
@@ -45,6 +49,7 @@ export default function HomePage() {
       <Hero />
       <IntroStatement />
       <WhatWeDo />
+      <Gallery />
       <GoalsAndHistory />
       <WhyInnspireo />
       <WorkWithUs />

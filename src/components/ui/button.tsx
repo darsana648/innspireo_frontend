@@ -53,8 +53,15 @@ const variants: Record<Variant, string> = {
     "border border-line-strong bg-transparent text-content hover:border-accent hover:bg-accent hover:text-accent-fg",
   ghost: "text-content-muted hover:text-secondary",
   // Literal colours on purpose - see the note above.
+  //
+  // THE EDGE IS white/60, NOT white/40. WCAG 1.4.11 asks 3:1 of the boundary
+  // of an interactive control, and this one is measured against the washed
+  // photograph it sits on, whose lightest possible ground is rgb(67,78,77)
+  // (the arithmetic is in hero.tsx). white/40 composites to rgb(142,148,148)
+  // there - 2.82:1, a fail. white/60 gives rgb(180,184,184), 4.31:1, and
+  // holds for any image because the wash, not the photograph, sets the bound.
   inverse:
-    "border border-white/40 text-white backdrop-blur-sm hover:bg-white hover:text-[#1f3634]",
+    "border border-white/60 text-white backdrop-blur-sm hover:bg-white hover:text-[#1f3634]",
   white: "bg-white text-[#1f3634] hover:bg-white/90",
 };
 

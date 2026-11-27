@@ -46,6 +46,7 @@ export default function ServicesPage() {
         script="What we do"
         title="Our services"
         description={COMPANY.intro}
+        image="/images/fidalgo/h1-img8.jpg"
       />
 
       {/* Services listing + explanation cards */}
