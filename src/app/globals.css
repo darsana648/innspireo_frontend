@@ -832,6 +832,106 @@
   will-change: opacity;
 }
 
+/* --- Letter-by-letter headings -------------------------------------------
+   Paired with <SplitText>. The stagger is arithmetic on a custom property
+   the server wrote onto each character, so no JavaScript runs.
+
+   `backwards` on the fill matters: without it every character is painted at
+   its final opacity for the length of its own delay, and the whole effect
+   collapses into a single fade. */
+@keyframes char-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.42em, 0) rotate(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.split-text,
+.split-text-inner {
+  display: inline;
+}
+
+/* The word is the wrapping unit, so a line never breaks inside one. The
+   space between words is a margin rather than a text node, because an
+   inline-block chain collapses whitespace unpredictably. */
+.split-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.split-word:not(:last-child) {
+  margin-right: 0.26em;
+}
+
+.split-char {
+  display: inline-block;
+  animation: char-in 0.85s var(--ease-out-expo) backwards;
+  animation-delay: calc(var(--i) * var(--split-step, 0.04s) + var(--split-delay, 0.15s));
+}
+
+/* --- Scroll-driven motion ------------------------------------------------
+   Both of these are CSS scroll timelines, so they track the scrollbar with
+   no listener, no rAF loop and no client component.
+
+   THE @supports GUARD IS NOT OPTIONAL. Where scroll timelines are missing,
+   an `animation` with no timeline runs immediately on a normal clock - the
+   progress bar would fill itself once on load and sit there lying, and the
+   masthead would slide to its end position and stop. Inside the guard both
+   are simply absent, which is the correct fallback: a static backdrop and
+   no bar. */
+@supports (animation-timeline: scroll()) {
+  @keyframes progress-grow {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--accent), var(--secondary-strong));
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root block);
+    pointer-events: none;
+  }
+
+}
+
+/* The backdrop drifts against the page as its section passes. Kept small -
+   the image is only 14% larger than its frame once Ken Burns has it, so
+   anything past about 7% would drag an edge into view.
+
+   GUARDED ON view(), NOT scroll(). They are different functions and a
+   browser could in principle ship one without the other; testing for the
+   one actually used is the only guard that means anything. They did arrive
+   together in practice, which is exactly the kind of assumption that stops
+   being true later. */
+@supports (animation-timeline: view()) {
+  @keyframes masthead-parallax {
+    from {
+      transform: translate3d(0, -5%, 0);
+    }
+    to {
+      transform: translate3d(0, 5%, 0);
+    }
+  }
+
+  .masthead-parallax {
+    animation: masthead-parallax linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+    will-change: transform;
+  }
+}
+
 @keyframes shimmer {
   100% {
     transform: translateX(100%);
@@ -960,6 +1060,21 @@
     animation: none !important;
     opacity: 0 !important;
     transform: none !important;
+  }
+
+  /* Characters must end VISIBLE, so they go with the group that is forced
+     to opacity 1 rather than with the slider. */
+  .split-char,
+  .masthead-parallax {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* The progress bar is motion for its own sake - there is nothing to see
+     in a static version of it, so it is removed rather than frozen. */
+  .scroll-progress {
+    display: none !important;
   }
 
   .reveal,

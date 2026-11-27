@@ -3,38 +3,35 @@ import Image from "next/image";
 /**
  * The photographic backdrop every page masthead sits on.
  *
- * ONE COMPONENT, ONE WASH, ONE PROOF. Before this, only four pages had a
- * photograph and each wrote its own overlay stack; the rest opened on a flat
- * band. Both problems are the same problem - the backdrop was markup copied
- * from page to page rather than a thing. Changing the wash now means
- * changing it here.
+ * ONE COMPONENT, ONE WASH, ONE PROOF. Changing the wash means changing it
+ * here, and every masthead on the site follows.
  *
- * WHY THE WASH IS 82% AND NOT THE 76% THE PAGE MASTHEAD USED.
+ * THE WASH IS BLACK, NOT GREEN - asked for directly, and it is the better
+ * answer. The old stack was #0D1716 at 76% plus a #1F3634 tint at 28%, and
+ * the tint existed only to stop a flat green reading as sickly over warm,
+ * wood-lit rooms. Black has no hue to cast, so the second layer has nothing
+ * to correct and is gone: one layer now, and the photographs keep their own
+ * colour instead of being pulled toward the band.
  *
- * The bound has to hold for the WEAKEST tone any masthead prints, not just
- * for white. The four original mastheads printed white and the script, so
- * 76% was enough. The bands now wrapped in this - /jobs, /blogs, the job
- * detail page, the dashboard - carry real content in --content-subtle, the
- * dimmest tone in the system, and that tone is the one that sets the
- * ceiling:
+ * WHY 78%. The bound has to hold for the WEAKEST tone any masthead prints,
+ * which is --content-subtle (#9BADAB, luminance 0.3977) in the body copy on
+ * /privacy, /terms and the dashboard. For 4.5:1 the ground may not exceed
+ * luminance 0.0495, and solving black-over-white for that gives 75.3% as
+ * the floor. 78% leaves a margin: a pure-white pixel composites to
+ * rgb(56,56,56), luminance 0.0395.
  *
- *   --content-subtle is #9BADAB, luminance 0.3977. For 4.5:1 the ground
- *   may not exceed luminance 0.0495.
+ * Against that ceiling every token clears AA for ANY photograph:
  *
- *   #0D1716 at 82% over a pure-white pixel gives rgb(57,65,64); #1F3634 at
- *   28% over that gives rgb(49,62,61) - luminance 0.0443. Under the ceiling.
+ *   white            11.73:1      --content (#CED8D8)   8.06:1
+ *   --content-muted   5.69:1      --content-subtle      5.00:1
+ *   --secondary       5.13:1      --line-strong         3.96:1  (needs 3)
+ *   bronze fill edge  4.42:1      white/60 border       5.35:1
  *
- *   At the old 76% the same sum lands on 0.0605, and --content-subtle comes
- *   out at 4.05:1. A fail, and an invisible one: it still looks fine.
+ * Note the tan: it was 3.77:1 on the old green wash and is 5.13:1 here.
+ * Losing the green tint bought back a whole step of contrast, because the
+ * tint was lightening the ground without darkening the type.
  *
- * Against 0.0443 every token clears AA for any photograph: white 10.1:1,
- * --content 7.65:1, --content-muted 5.40:1, --content-subtle 4.75:1,
- * --secondary 4.87:1, and --line-strong 3.76:1 for a control edge. None of
- * those figures depends on the image, which is the point - the wash sets
- * them, so frames can be swapped freely. DO NOT lower the opacities.
- *
- * The gradient is `via-transparent`: it only ever darkens, so it cannot
- * raise the ceiling.
+ * None of those figures depends on the image. DO NOT lower the opacity.
  */
 export function MastheadMedia({
   image,
@@ -46,17 +43,23 @@ export function MastheadMedia({
 }) {
   return (
     <div aria-hidden className="absolute inset-0 -z-10 bg-page">
-      <Image
-        src={image}
-        alt=""
-        fill
-        priority={priority}
-        sizes="100vw"
-        className="ken-burns object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-[#0d1716]/82" />
-      <div className="absolute inset-0 bg-[#1f3634]/28" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0d1716]/55 via-transparent to-[#182b29]/92" />
+      {/* The parallax lives on a wrapper, not on the <img>: the image
+          already owns its `animation` for the Ken Burns drift, and two
+          animations cannot share one property. Nesting the transforms
+          costs nothing and keeps both. */}
+      <div className="masthead-parallax absolute inset-0">
+        <Image
+          src={image}
+          alt=""
+          fill
+          priority={priority}
+          sizes="100vw"
+          className="ken-burns object-cover object-center"
+        />
+      </div>
+
+      <div className="absolute inset-0 bg-black/78" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/85" />
     </div>
   );
 }

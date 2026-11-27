@@ -204,12 +204,16 @@ export function Gallery() {
         />
 
         <ul className="mt-16 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-5">
+          {/* `clip`, not `up`: a curtain wipe uncovers a photograph rather
+              than sliding it, which is what the reference does and what
+              reads properly when five frames arrive in sequence. Sliding
+              five images at once looks like a loading glitch. */}
           {GALLERY.map((item, i) => (
             <Reveal
               as="li"
               key={item.src}
-              variant="up"
-              delay={i * 90}
+              variant="clip"
+              delay={i * 110}
               className={cn(
                 /* The fifth frame has no partner on a two-column phone
                    layout, so it spans the row and takes a landscape crop
@@ -352,10 +356,12 @@ export function WhyInnspireo() {
               delay={Math.min(i, 5) * 80}
               className="bg-surface"
             >
-              <div className="flex h-full flex-col p-8 transition-colors duration-500 hover:bg-accent-soft">
+              {/* `group` so the number can react to a hover anywhere on
+                  the cell, not just on itself. */}
+              <div className="group flex h-full flex-col p-8 transition-colors duration-500 hover:bg-accent-soft">
                 <span
                   aria-hidden
-                  className="font-display text-3xl font-light tabular text-line-strong"
+                  className="font-display text-3xl font-light tabular text-line-strong transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:text-secondary"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>

@@ -202,6 +202,12 @@ export default function RootLayout({
         </noscript>
       </head>
       <body className="antialiased">
+        {/* A bronze reading-progress bar across the top. It is a CSS scroll
+            timeline, so there is no listener and no client component; where
+            the browser lacks scroll timelines the rule does not exist at
+            all and no bar is drawn. See globals.css. */}
+        <div aria-hidden className="scroll-progress" />
+
         <AuthProvider>
           <Header />
           <main id="main">{children}</main>

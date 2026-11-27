@@ -1,4 +1,5 @@
 import { MastheadMedia, MASTHEAD } from "./masthead-media";
+import { SplitText } from "@/components/ui/split-text";
 
 /**
  * The page masthead, on the Fidalgo pattern.
@@ -45,10 +46,12 @@ export function PageHero({
           {/* Tracking drops with the change to Cormorant: a fine serif comes
               apart when tracked like the geometric sans that used to be
               here. Scale rises for the same reason. */}
+          {/* Letter by letter, like the home hero, but on a faster step:
+              these titles are sentences rather than one word, and a 0.06s
+              step on "Frequently asked questions" would still be arriving
+              two seconds after the page settled. */}
           <h1 className="mt-4 font-display text-[2.125rem] font-medium uppercase leading-[1.12] tracking-[0.04em] text-white sm:text-[3.25rem] sm:tracking-[0.05em]">
-            <span className="line-mask">
-              <span>{title}</span>
-            </span>
+            <SplitText text={title} step={0.022} delay={0.18} />
           </h1>
 
           <span
