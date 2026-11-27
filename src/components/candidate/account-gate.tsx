@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { LogIn, MailWarning, Loader2, AlertCircle } from "lucide-react";
 import { Card } from "@/components/ui/primitives";
 import { Button, buttonClass } from "@/components/ui/button";
+import { CreateProfileButton } from "@/components/ui/create-profile-button";
 import { useAuth } from "@/components/auth/auth-provider";
 import { resendVerification, authEnabled, NOT_CONFIGURED_MESSAGE } from "@/lib/auth";
 import { SITE } from "@/lib/constants";
@@ -134,15 +135,18 @@ export function AccountGate({
           Sign in to see your profile, applications and saved roles.
         </p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          {/* Sign in steps back to `outline` here. Create profile is the
+              bronze fill on every page now, so leaving Sign in as a second
+              bronze fill would put two identical buttons side by side with
+              no hierarchy. The gate is reached by people who are signed
+              out, so "create" is the reasonable default emphasis. */}
           <Link
             href={`/login?next=${encodeURIComponent(pathname)}`}
-            className={buttonClass("primary", "md")}
+            className={buttonClass("outline", "md")}
           >
             Sign in
           </Link>
-          <Link href="/register" className={buttonClass("outline", "md")}>
-            Create a profile
-          </Link>
+          <CreateProfileButton size="md" next={pathname} />
         </div>
       </Card>
     );

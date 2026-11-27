@@ -10,7 +10,7 @@ type Variant =
   | "inverse"
   | "white"
   | "cta";
-type Size = "sm" | "md" | "lg";
+export type Size = "sm" | "md" | "lg";
 
 /**
  * Buttons on this theme are small uppercase capitals, tracked out, in a

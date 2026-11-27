@@ -6,6 +6,7 @@ import { Card, Section, SectionHeading } from "@/components/ui/primitives";
 import { buttonClass } from "@/components/ui/button";
 import { SITE } from "@/lib/constants";
 import { PageHero } from "@/components/layout/page-hero";
+import { MASTHEAD } from "@/components/layout/masthead-media";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -45,7 +46,7 @@ export default function ContactPage() {
         script="Say hello"
         title="Talk to our recruitment desk"
         description="Whether you are looking for a role or looking to hire, you will reach the same team in Kochi who manage placements end to end."
-        image="/images/fidalgo/h1-slider-img3.jpg"
+        image={MASTHEAD.contact}
       />
 
       <Section>

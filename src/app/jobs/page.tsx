@@ -9,6 +9,7 @@ import { Pagination } from "@/components/jobs/pagination";
 import { EmptyState, Badge } from "@/components/ui/primitives";
 import { buttonClass } from "@/components/ui/button";
 import { DegradedBanner } from "@/components/home/sections";
+import { MastheadMedia, MASTHEAD } from "@/components/layout/masthead-media";
 import { CATEGORIES, DESTINATIONS } from "@/lib/constants";
 import type { JobQuery, SortOption } from "@/lib/types";
 import { Reveal } from "@/components/ui/reveal";
@@ -70,8 +71,10 @@ export default async function JobsPage({ searchParams }: { searchParams: SearchP
     <>
       {degraded ? <DegradedBanner /> : null}
 
-      {/* Page header */}
-      <section className="border-b border-line bg-surface-muted">
+      {/* Page header. `theme-dark` because the band is a photograph now:
+          the tokens inside resolve against the wash, not the page. */}
+      <section className="theme-dark relative isolate -mt-[4.75rem] overflow-hidden border-b border-line pt-[4.75rem] sm:-mt-20 sm:pt-20">
+        <MastheadMedia image={MASTHEAD.jobs} />
         <div className="container-page py-10 sm:py-14">
           <Badge tone="brand">
             <Briefcase />

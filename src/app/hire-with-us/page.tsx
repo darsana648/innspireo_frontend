@@ -15,6 +15,7 @@ import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { Capsule, Card, Section, SectionHeading } from "@/components/ui/primitives";
 import { buttonClass } from "@/components/ui/button";
 import { SITE, CATEGORIES, DESTINATIONS } from "@/lib/constants";
+import { MastheadMedia, MASTHEAD } from "@/components/layout/masthead-media";
 
 export const metadata: Metadata = {
   title: "Hire Hospitality Staff — Recruitment for Hotels & Catering",
@@ -53,8 +54,10 @@ export default async function HireWithUsPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-navy-panel">
+      {/* Hero. `isolate` so the backdrop's -z-10 stays inside this section
+          rather than sliding behind the page background. */}
+      <section className="relative isolate -mt-[4.75rem] overflow-hidden bg-navy-panel pt-[4.75rem] sm:-mt-20 sm:pt-20">
+        <MastheadMedia image={MASTHEAD.hire} />
         <div
           aria-hidden
           className="pointer-events-none absolute -right-32 -top-32 size-[32rem] rounded-none bg-white/5 blur-3xl"

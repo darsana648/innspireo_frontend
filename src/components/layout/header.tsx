@@ -7,7 +7,6 @@ import {
   Menu,
   X,
   ChevronDown,
-  ArrowRight,
   ArrowUpRight,
   Phone,
   Mail,
@@ -20,6 +19,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonClass } from "@/components/ui/button";
+import { CreateProfileButton } from "@/components/ui/create-profile-button";
 import { SITE, jobsUrl } from "@/lib/constants";
 import { Logo } from "./logo";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -409,13 +409,19 @@ export function Header() {
   }, [open]);
 
   /**
-   * The homepage hero carries a full-bleed photograph that runs to the very top
-   * of the page (the hero pulls itself up under this header with a negative
-   * margin). While we are at the top of that page the bar goes transparent so
-   * the image shows through; as soon as it scrolls it becomes the solid white
-   * bar used everywhere else, so nav text never sits on unpredictable pixels.
+   * EVERY page now opens on a photograph that runs to the very top - each
+   * masthead pulls itself up under this header with a negative margin - so
+   * the transparent state is no longer special to "/". While we are at the
+   * top of any page the bar goes transparent and the image shows through;
+   * as soon as it scrolls it becomes the solid bar, so nav text never sits
+   * on unpredictable pixels.
+   *
+   * This was `pathname === "/"`, which is also why the "Create profile"
+   * button used to change colour between pages: it keyed off this flag.
+   * Pages with no masthead (the sign-in screens) are safe too - the page
+   * ground is dark everywhere now, so light nav text works against it.
    */
-  const overlay = pathname === "/" && !scrolled;
+  const overlay = !scrolled;
 
   return (
     <>
@@ -527,13 +533,7 @@ export function Header() {
                   >
                     Sign in
                   </Link>
-                  <Link
-                    href={jobsUrl("/register")}
-                    className={buttonClass(overlay ? "white" : "navy", "sm", "pr-3.5")}
-                  >
-                    Create profile
-                    <ArrowUpRight />
-                  </Link>
+                  <CreateProfileButton size="sm" className="pr-3.5" />
                 </>
               )}
             </div>
@@ -771,10 +771,7 @@ export function Header() {
               </div>
             ) : (
               <div className="grid gap-2.5">
-                <Link href={jobsUrl("/register")} className={buttonClass("primary", "lg")}>
-                  Create your profile
-                  <ArrowRight />
-                </Link>
+                <CreateProfileButton size="lg" />
                 <Link href={jobsUrl("/login")} className={buttonClass("outline", "lg")}>
                   Sign in
                 </Link>

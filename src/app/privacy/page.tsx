@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/constants";
+import { MastheadMedia, MASTHEAD } from "@/components/layout/masthead-media";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -13,7 +14,8 @@ const UPDATED = "19 November 2026";
 export default function LegalPage() {
   return (
     <>
-      <section className="border-b border-line bg-surface-muted">
+      <section className="theme-dark relative isolate -mt-[4.75rem] overflow-hidden border-b border-line pt-[4.75rem] sm:-mt-20 sm:pt-20">
+        <MastheadMedia image={MASTHEAD.privacy} />
         <div className="container-page py-12 sm:py-16">
           <h1 className="text-3xl text-content sm:text-4xl">Privacy policy</h1>
           <p className="mt-3 text-sm text-content-subtle">Last updated: {UPDATED}</p>

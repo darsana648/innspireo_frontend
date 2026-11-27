@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Search, UserPlus, Send, Plane } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
+import { CreateProfileButton } from "@/components/ui/create-profile-button";
 import { Reveal } from "@/components/ui/reveal";
 import { SITE } from "@/lib/constants";
 
@@ -93,13 +94,14 @@ export function HowToApply() {
             </div>
 
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-              <Link href="/jobs" className={buttonClass("primary", "lg")}>
+              {/* "See all jobs" steps back to `outline`. Create profile is
+                  the bronze fill on every page now, so the pair needs one
+                  of each rather than two fills competing. */}
+              <Link href="/jobs" className={buttonClass("outline", "lg")}>
                 See all jobs
                 <ArrowRight />
               </Link>
-              <Link href="/register" className={buttonClass("outline", "lg")}>
-                Create your profile
-              </Link>
+              <CreateProfileButton size="lg" />
             </div>
           </div>
         </Reveal>

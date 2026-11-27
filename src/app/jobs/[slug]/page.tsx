@@ -43,6 +43,8 @@ import {
   stripPackageFacts,
 } from "@/lib/format";
 import type { Job } from "@/lib/types";
+import { MastheadMedia, MASTHEAD } from "@/components/layout/masthead-media";
+import { CreateProfileButton } from "@/components/ui/create-profile-button";
 
 export const revalidate = 300;
 
@@ -224,7 +226,8 @@ export default async function JobDetailPage({
       />
 
       {/* Header band */}
-      <section className="border-b border-line bg-surface-muted">
+      <section className="theme-dark relative isolate -mt-[4.75rem] overflow-hidden border-b border-line pt-[4.75rem] sm:-mt-20 sm:pt-20">
+        <MastheadMedia image={MASTHEAD.jobDetail} />
         <div className="container-page py-8 sm:py-12">
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-content-subtle">
@@ -365,13 +368,7 @@ export default async function JobDetailPage({
                     This vacancy has closed. Similar roles open regularly — create a profile
                     and we will match you.
                   </p>
-                  <Link
-                    href="/register"
-                    className={buttonClass("primary", "lg", "mt-4 w-full")}
-                  >
-                    Create your profile
-                    <ArrowRight />
-                  </Link>
+                  <CreateProfileButton size="lg" className="mt-4 w-full" />
                 </>
               ) : (
                 <>

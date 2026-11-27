@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShieldCheck, FileCheck2, Bell, ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/primitives";
 import { LogoMark } from "./logo";
+import { MastheadMedia, MASTHEAD } from "./masthead-media";
 
 const BENEFITS = [
   {
@@ -58,8 +59,14 @@ export function AuthShell({
         </div>
       </div>
 
-      {/* Brand side */}
-      <div className="relative hidden overflow-hidden bg-navy-panel lg:block">
+      {/* Brand side. Not a page masthead, but the same backdrop, so the
+          sign-in screens belong to the same site as everything else. The
+          grid pattern below stays: on a photograph it reads as a faint
+          structure over the image rather than as a pattern on a flat fill.
+          `priority` is off - this is a decorative side panel that is hidden
+          below lg, and the form is what the page is for. */}
+      <div className="relative isolate hidden overflow-hidden bg-navy-panel lg:block">
+        <MastheadMedia image={MASTHEAD.auth} priority={false} />
         <div
           aria-hidden
           className="absolute inset-0 opacity-[0.06]"

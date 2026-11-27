@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, ArrowUpRight, ArrowRight } from "lucide-react";
+import { BookOpen, ArrowUpRight } from "lucide-react";
 import { Badge, Card, Section, SectionHeading } from "@/components/ui/primitives";
 import { buttonClass } from "@/components/ui/button";
 import { BLOG_POSTS } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
+import { MastheadMedia, MASTHEAD } from "@/components/layout/masthead-media";
+import { CreateProfileButton } from "@/components/ui/create-profile-button";
 
 export const metadata: Metadata = {
   title: "Career Insights & Industry Notes",
@@ -16,7 +18,8 @@ export const metadata: Metadata = {
 export default function BlogsPage() {
   return (
     <>
-      <section className="border-b border-line bg-surface-muted">
+      <section className="theme-dark relative isolate -mt-[4.75rem] overflow-hidden border-b border-line pt-[4.75rem] sm:-mt-20 sm:pt-20">
+        <MastheadMedia image={MASTHEAD.blogs} />
         <div className="container-page py-12 sm:py-16">
           <Badge tone="brand">
             <BookOpen />
@@ -83,10 +86,7 @@ export default function BlogsPage() {
             department and preferred destination.
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/register" className={buttonClass("primary", "lg")}>
-              Create your profile
-              <ArrowRight />
-            </Link>
+            <CreateProfileButton size="lg" />
             <Link href="/jobs" className={buttonClass("outline", "lg")}>
               Browse open roles
             </Link>

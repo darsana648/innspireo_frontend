@@ -19,6 +19,7 @@ import { buttonClass } from "@/components/ui/button";
 import { SITE, jobsUrl } from "@/lib/constants";
 import { COMPANY, TEAM, ABOUT_COPY, KEY_SERVICES } from "@/lib/content";
 import { PageHero } from "@/components/layout/page-hero";
+import { MASTHEAD } from "@/components/layout/masthead-media";
 
 export const metadata: Metadata = {
   title: "About Innspireo",
@@ -38,7 +39,7 @@ export default async function AboutPage() {
         script="Who we are"
         title="Your partners in hospitality"
         description={COMPANY.intro}
-        image="/images/fidalgo/h1-img2.jpg"
+        image={MASTHEAD.about}
       />
 
       <section className="bg-navy-panel">

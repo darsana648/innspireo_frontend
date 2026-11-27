@@ -7,6 +7,7 @@ import { buttonClass } from "@/components/ui/button";
 import { FAQS } from "@/lib/content";
 import { SITE } from "@/lib/constants";
 import { PageHero } from "@/components/layout/page-hero";
+import { MASTHEAD } from "@/components/layout/masthead-media";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
@@ -39,7 +40,7 @@ export default function FaqsPage() {
         script="Good questions"
         title="Frequently asked questions"
         description="Straight answers on fees, documents, visas and how our placement process actually runs. If something is missing, ask us directly."
-        image="/images/fidalgo/h1-slider-img2.jpg"
+        image={MASTHEAD.faqs}
       />
 
       {GROUPS.map((group, i) => {

@@ -19,6 +19,7 @@ import { SERVICES, COMPANY, PARTNERSHIP, WHY_CHOOSE } from "@/lib/content";
 import { SITE } from "@/lib/constants";
 import { Reveal } from "@/components/ui/reveal";
 import { PageHero } from "@/components/layout/page-hero";
+import { MASTHEAD } from "@/components/layout/masthead-media";
 
 export const metadata: Metadata = {
   title: "Hospitality Services — Recruitment, Training, Operations",
@@ -46,7 +47,7 @@ export default function ServicesPage() {
         script="What we do"
         title="Our services"
         description={COMPANY.intro}
-        image="/images/fidalgo/h1-img8.jpg"
+        image={MASTHEAD.services}
       />
 
       {/* Services listing + explanation cards */}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { LayoutDashboard, User, FileText, Bookmark } from "lucide-react";
+import { MastheadMedia, MASTHEAD } from "./masthead-media";
 
 const NAV = [
   { href: "/dashboard", label: "Overview", icon: <LayoutDashboard /> },
@@ -29,7 +30,8 @@ export function DashboardShell({
 }) {
   return (
     <>
-      <section className="border-b border-line bg-surface-muted">
+      <section className="theme-dark relative isolate -mt-[4.75rem] overflow-hidden border-b border-line pt-[4.75rem] sm:-mt-20 sm:pt-20">
+        <MastheadMedia image={MASTHEAD.dashboard} />
         <div className="container-page py-10 sm:py-12">
           <h1 className="text-3xl text-content sm:text-4xl">{title}</h1>
           {description ? (
